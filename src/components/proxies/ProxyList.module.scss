@@ -7,11 +7,8 @@
 }
 
 .detail {
-  grid-template-columns: auto auto;
-
-  @media (--breakpoint-not-small) {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  }
+  grid-template-columns: 1fr;
+  grid-gap: 4px;
 }
 
 .summary {

@@ -1,17 +1,16 @@
 .card {
-  background: var(--color-bg-card);
-  border-radius: 12px;
-  padding: 10px 14px;
-  margin-bottom: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  background: var(--ctp-surface0);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
   display: flex;
   flex-direction: column;
   gap: 4px;
   cursor: pointer;
-  transition: transform 0.1s ease;
+  transition: background 0.12s ease;
 
   &:active {
-    transform: scale(0.98);
+    background: var(--ctp-surface1);
   }
 }
 
@@ -23,38 +22,38 @@
 }
 
 .host {
-  color: #40c4aa; // Similar to the image
+  color: var(--ctp-teal);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 12px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   flex: 1;
-  margin-right: 8px;
+  margin-right: 6px;
 }
 
 .time {
-  color: var(--color-text-secondary);
-  font-size: 0.8rem;
+  color: var(--ctp-subtext0);
+  font-size: 10px;
   flex-shrink: 0;
 }
 
 .typeProtocol {
-  color: var(--color-text);
-  font-size: 0.85rem;
+  color: var(--ctp-text);
+  font-size: 11px;
   opacity: 0.8;
 }
 
 .totals {
   display: flex;
-  gap: 10px;
-  font-size: 0.8rem;
-  color: var(--color-text-secondary);
+  gap: 8px;
+  font-size: 10px;
+  color: var(--ctp-subtext0);
 
   span {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
   }
 
   svg {
@@ -65,12 +64,12 @@
 .ruleChain {
   display: flex;
   align-items: center;
-  gap: 6px;
-  color: var(--color-text-secondary);
-  font-size: 0.8rem;
+  gap: 4px;
+  color: var(--ctp-subtext0);
+  font-size: 10px;
   overflow: hidden;
   flex: 1;
-  margin-right: 8px;
+  margin-right: 6px;
 
   .rule {
     overflow: hidden;
@@ -80,7 +79,7 @@
 
   .arrow {
     opacity: 0.5;
-    font-size: 0.7rem;
+    font-size: 9px;
   }
 
   .chains {
@@ -88,7 +87,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     font-weight: 500;
-    color: var(--color-text);
+    color: var(--ctp-text);
     opacity: 0.9;
   }
 }
@@ -96,38 +95,38 @@
 .speedAndAction {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .speed {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 0.8rem;
-  color: var(--color-text-secondary);
-  font-family: 'Roboto Mono', monospace;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--ctp-subtext0);
+  font-family: var(--font-mono);
 
   .speedIcon {
-    color: #40c4aa;
+    color: var(--ctp-teal);
     opacity: 0.8;
   }
 }
 
 .closeBtn {
-  background: var(--color-bg-secondary, rgba(0, 0, 0, 0.05));
+  background: var(--ctp-surface1);
   border: none;
   border-radius: 50%;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-secondary);
+  color: var(--ctp-subtext0);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.12s ease;
 
   &:hover {
-    background: rgba(231, 76, 60, 0.1);
-    color: #e74c3c;
+    background: var(--ctp-red);
+    color: var(--ctp-base);
   }
 }

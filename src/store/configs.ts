@@ -23,14 +23,15 @@ export function fetchConfigs(apiConfig: ClashAPIConfig) {
     try {
       res = await configsAPI.fetchConfigs(apiConfig);
     } catch (err) {
-      // TypeError and AbortError
-      dispatch(openModal('apiConfig'));
+      // Connection failed — retry silently after 2s instead of showing login modal
+      console.log('fetchConfigs failed, retrying...', err);
+      setTimeout(() => dispatch(fetchConfigs(apiConfig)), 2000);
       return;
     }
 
     if (!res.ok) {
       console.log('Error fetch configs', res.statusText);
-      dispatch(openModal('apiConfig'));
+      setTimeout(() => dispatch(fetchConfigs(apiConfig)), 2000);
       return;
     }
 

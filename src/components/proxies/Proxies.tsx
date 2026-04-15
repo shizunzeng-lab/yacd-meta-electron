@@ -1,22 +1,10 @@
-import { Tooltip } from '@reach/tooltip';
-import cx from 'clsx';
 import * as React from 'react';
-import { useTranslation } from 'react-i18next';
 
-import Button from '~/components/Button';
-import ContentHeader from '~/components/ContentHeader';
 import { ClosePrevConns } from '~/components/proxies/ClosePrevConns';
 import { ProxyGroup } from '~/components/proxies/ProxyGroup';
-import { ProxyPageFab } from '~/components/proxies/ProxyPageFab';
-import { ProxyProvider } from '~/components/proxies/ProxyProvider';
-import Settings from '~/components/proxies/Settings';
 import BaseModal from '~/components/shared/BaseModal';
-import { TextFilter } from '~/components/shared/TextFitler';
 import { useStoreActions } from '~/components/StateProvider';
-import Equalizer from '~/components/svg/Equalizer';
 import { useProxiesPage } from '~/modules/proxies/hooks';
-import { formatQty } from '~/modules/proxies/utils';
-import { proxyFilterText } from '~/store/proxies';
 import { DelayMapping, DispatchFn, FormattedProxyProvider, ProxiesMapping } from '~/store/types';
 import { ClashAPIConfig } from '~/types';
 
@@ -54,16 +42,7 @@ export default function Proxies({
   showModalClosePrevConns,
   appConfig,
 }: Props) {
-  const {
-    isSettingsModalOpen,
-    openSettingsModal,
-    closeSettingsModal,
-    activeTab,
-    setActiveTab,
-    handleTabKeyDown,
-    proxyGroups,
-    providers,
-  } = useProxiesPage({
+  const { proxyGroups } = useProxiesPage({
     dispatch,
     apiConfig,
     groupNames,
@@ -75,115 +54,33 @@ export default function Proxies({
     proxies: { closeModalClosePrevConns, closePrevConnsAndTheModal },
   } = useStoreActions();
 
-  const { t } = useTranslation();
-
-  const content =
-    activeTab === 'proxies' ? (
-      <div
-        className={cx(s0.groupsContainer, {
-          [s0.doubleColumn]: appConfig.proxiesLayout === 'double',
-        })}
-      >
-        {proxyGroups.map((column, i) => (
-          <div key={i} className={s0.column}>
-            {column.map(({ name, i: originalIndex }) => (
-              <div className={s0.group} key={name} style={{ order: originalIndex }}>
-                <ProxyGroup
-                  name={name}
-                  delay={delay}
-                  apiConfig={apiConfig}
-                  dispatch={dispatch}
-                  proxies={proxies}
-                  hideUnavailableProxies={appConfig.hideUnavailableProxies}
-                  proxySortBy={appConfig.proxySortBy}
-                  isOpen={Boolean(collapsibleIsOpen[`proxyGroup:${name}`])}
-                  latencyTestUrl={latencyTestUrl}
-                />
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-    ) : (
-      <div
-        className={cx(s0.groupsContainer, {
-          [s0.doubleColumn]: appConfig.proxiesLayout === 'double',
-        })}
-      >
-        {providers.map((column, i) => (
-          <div key={i} className={s0.column}>
-            {column.map(({ item, i: originalIndex }) => (
-              <div className={s0.group} key={item.name} style={{ order: originalIndex }}>
-                <ProxyProvider
-                  name={item.name}
-                  proxies={item.proxies}
-                  type={item.type}
-                  vehicleType={item.vehicleType}
-                  updatedAt={item.updatedAt}
-                  subscriptionInfo={item.subscriptionInfo}
-                  proxyMapping={proxies}
-                  latencyTestUrl={latencyTestUrl}
-                  delay={delay}
-                  hideUnavailableProxies={appConfig.hideUnavailableProxies}
-                  proxySortBy={appConfig.proxySortBy}
-                  isOpen={Boolean(collapsibleIsOpen[`proxyProvider:${item.name}`])}
-                  dispatch={dispatch}
-                  apiConfig={apiConfig}
-                />
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-    );
+  const content = (
+    <div className={s0.groupsContainer}>
+      {proxyGroups.map((column, i) => (
+        <div key={i} className={s0.column}>
+          {column.map(({ name, i: originalIndex }) => (
+            <div className={s0.group} key={name} style={{ order: originalIndex }}>
+              <ProxyGroup
+                name={name}
+                delay={delay}
+                apiConfig={apiConfig}
+                dispatch={dispatch}
+                proxies={proxies}
+                hideUnavailableProxies={appConfig.hideUnavailableProxies}
+                proxySortBy={appConfig.proxySortBy}
+                isOpen={collapsibleIsOpen[`proxyGroup:${name}`] === true}
+                latencyTestUrl={latencyTestUrl}
+              />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <>
-      <BaseModal isOpen={isSettingsModalOpen} onRequestClose={closeSettingsModal}>
-        <Settings appConfig={appConfig} />
-      </BaseModal>
-      <div className={s0.topBar}>
-        <ContentHeader>
-          <div className={s0.tabsContainer}>
-            <div
-              className={cx(s0.tab, { [s0.active]: activeTab === 'proxies' })}
-              onClick={() => setActiveTab('proxies')}
-              onKeyDown={handleTabKeyDown('proxies')}
-              role="button"
-              tabIndex={0}
-            >
-              {t('Proxies')}
-              <span className={s0.tabCount}>{formatQty(groupNames.length)}</span>
-            </div>
-            {proxyProviders.length > 0 && (
-              <div
-                className={cx(s0.tab, { [s0.active]: activeTab === 'providers' })}
-                onClick={() => setActiveTab('providers')}
-                onKeyDown={handleTabKeyDown('providers')}
-                role="button"
-                tabIndex={0}
-              >
-                {t('proxy_provider')}
-                <span className={s0.tabCount}>{formatQty(proxyProviders.length)}</span>
-              </div>
-            )}
-          </div>
-          <div style={{ flex: 1 }} />
-          <div className={s0.topBarRight}>
-            <div className={s0.textFilterContainer}>
-              <TextFilter textAtom={proxyFilterText} placeholder={t('Search')} />
-            </div>
-            <Tooltip label={t('settings')}>
-              <Button kind="minimal" onClick={openSettingsModal}>
-                <Equalizer size={16} />
-              </Button>
-            </Tooltip>
-          </div>
-        </ContentHeader>
-      </div>
       {content}
-      <div style={{ height: 60 }} />
-      <ProxyPageFab dispatch={dispatch} apiConfig={apiConfig} proxyProviders={proxyProviders} />
       <BaseModal isOpen={showModalClosePrevConns} onRequestClose={closeModalClosePrevConns}>
         <ClosePrevConns
           onClickPrimaryButton={() => closePrevConnsAndTheModal(apiConfig)}

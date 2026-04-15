@@ -1,4 +1,3 @@
-import { TooltipPopup, useTooltip } from '@reach/tooltip';
 import cx from 'clsx';
 import * as React from 'react';
 
@@ -9,7 +8,6 @@ import { ClashAPIConfig } from '~/types';
 import { healthcheckProxy } from '../../store/proxies';
 
 import s0 from './Proxy.module.scss';
-import { ProxyLatency } from './ProxyLatency';
 
 const { memo, useMemo } = React;
 
@@ -126,31 +124,9 @@ export const ProxySmall = memo(function ProxySmall({
   );
 });
 
-function formatProxyType(t: string) {
-  if (t === 'Shadowsocks') return 'SS';
-  return t;
-}
-
-const positionProxyNameTooltip = (triggerRect: { left: number; top: number }) => {
-  return {
-    left: triggerRect.left + window.scrollX - 5,
-    top: triggerRect.top + window.scrollY - 38,
-  };
-};
-
-function ProxyNameTooltip({ children, label, 'aria-label': ariaLabel }) {
-  const [trigger, tooltip] = useTooltip();
-  return (
-    <>
-      {React.cloneElement(children, trigger)}
-      <TooltipPopup
-        {...tooltip}
-        label={label}
-        aria-label={ariaLabel}
-        position={positionProxyNameTooltip}
-      />
-    </>
-  );
+const STRIP_LEADING_ICONS = /^[\p{Extended_Pictographic}\p{Regional_Indicator}\u200d\uFE0F]+\s*/u;
+function stripLeadingIcons(name: string): string {
+  return name.replace(STRIP_LEADING_ICONS, '').trim() || name;
 }
 
 export const Proxy = memo(function Proxy({
@@ -177,52 +153,41 @@ export const Proxy = memo(function Proxy({
     [hasLatencyNumber, latencyNumber, httpsLatencyTest]
   );
   const isTestingLatency = Boolean(latency?.testing);
+  const isDead = !isTestingLatency && !hasLatencyNumber;
 
   const doSelect = React.useCallback(() => {
     isSelectable && onClick && onClick(name);
   }, [name, onClick, isSelectable]);
-  function formatUdpType(udp: boolean, xudp?: boolean) {
-    if (!udp) return '';
-    return xudp ? 'XUDP' : 'UDP';
-  }
-  function formatTfo(t: boolean) {
-    if (!t) return '';
-    return (
-      <svg
-        viewBox="0 0 1024 1024"
-        version="1.1"
-        xmlns="http://www.w3.org/2000/svg"
-        p-id="2962"
-        width="10"
-        height="10"
-      >
-        <path
-          d="M648.093513 719.209284l-1.492609-40.940127 31.046263-26.739021c202.73892-174.805813 284.022131-385.860697 255.70521-561.306199-176.938111-28.786027-389.698834 51.857494-563.907604 254.511123l-26.31256 30.619803-40.38573-0.938211c-60.557271-1.407317-111.903014 12.79379-162.822297 47.0385l189.561318 127.084977-37.95491 68.489421c-9.126237 16.461343-0.554398 53.307457 29.084549 82.818465 29.5963 29.511008 67.380626 38.381369 83.287571 29.852176l68.318836-36.760822 127.639376 191.267156c36.163779-52.11337 50.450177-103.629696 48.189941-165.039887zM994.336107 16.105249l10.490908 2.686696 2.64405 10.405615c47.46496 178.089552-1.023503 451.492838-274.170913 686.898568 4.051367 111.263324-35.396151 200.222809-127.255561 291.741051l-15.779008 15.693715-145.934494-218.731157c-51.217805 27.59194-128.790816 10.405616-183.93205-44.522388-55.226525-55.013296-72.41285-132.287785-43.498885-184.529093L0.002773 430.325513l15.736362-15.65107c89.300652-88.959484 178.64395-128.108481 289.011709-125.549722C539.730114 15.806727 815.56422-31.061189 994.336107 16.105249zM214.93844 805.098259c28.572797 28.572797 22.346486 79.49208-12.537914 114.376479C156.428175 965.489735 34.034254 986.002445 34.034254 986.002445s25.331704-127.084978 66.612998-168.323627c34.8844-34.8844 85.633099-41.281295 114.291188-12.580559zM661.01524 298.549479a63.968948 63.968948 0 1 0 0 127.937897 63.968948 63.968948 0 0 0 0-127.937897z"
-          p-id="2963"
-        />
-      </svg>
-    );
-  }
+
   const handleKeyDown = React.useCallback(
     (e: React.KeyboardEvent) => {
-      if (e.keyCode === keyCodes.Enter) {
-        doSelect();
-      }
+      if (e.keyCode === keyCodes.Enter) doSelect();
     },
     [doSelect]
   );
-  const className = useMemo(() => {
-    return cx(s0.proxy, {
-      [s0.now]: now,
-      [s0.error]: latency && latency.error,
-      [s0.selectable]: isSelectable,
-    });
-  }, [isSelectable, now, latency]);
 
-  const runLatencyTest = React.useCallback(() => {
-    if (isTestingLatency) return;
-    dispatch(healthcheckProxy(apiConfig, name));
-  }, [apiConfig, dispatch, isTestingLatency, name]);
+  const runLatencyTest = React.useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      if (isTestingLatency) return;
+      dispatch(healthcheckProxy(apiConfig, name));
+    },
+    [apiConfig, dispatch, isTestingLatency, name]
+  );
+
+  const displayName = useMemo(() => stripLeadingIcons(name), [name]);
+
+  const className = cx(s0.proxyRow, {
+    [s0.now]: now,
+    [s0.selectable]: isSelectable,
+    [s0.dead]: isDead,
+  });
+
+  const latencyLabel = isTestingLatency
+    ? '…'
+    : hasLatencyNumber
+    ? `${latencyNumber}`
+    : '–';
 
   return (
     <div
@@ -232,32 +197,15 @@ export const Proxy = memo(function Proxy({
       onKeyDown={handleKeyDown}
       role={isSelectable ? 'menuitem' : ''}
     >
-      <div className={cx(s0.proxyName, s0.row)}>
-        <ProxyNameTooltip label={name} aria-label={`proxy name: ${name}`}>
-          <span>{name}</span>
-        </ProxyNameTooltip>
-        <span className={s0.udpType} style={{ paddingLeft: 4 }}>
-          {formatUdpType(proxy.udp, proxy.xudp)}
-        </span>
-      </div>
-
-      <div className={s0.row}>
-        <div className={s0.row}>
-          <span className={s0.proxyType} style={{ paddingRight: 4 }}>
-            {formatProxyType(proxy.type)}
-          </span>
-
-          {formatTfo(proxy.tfo)}
-        </div>
-
-        <ProxyLatency
-          number={hasLatencyNumber ? latencyNumber : undefined}
-          color={color}
-          isTesting={isTestingLatency}
-          error={latency?.error}
-          onClick={runLatencyTest}
-        />
-      </div>
+      <span className={s0.proxyRowName}>{displayName}</span>
+      <span
+        className={s0.proxyRowLatency}
+        style={{ color: hasLatencyNumber ? color : undefined }}
+        onClick={runLatencyTest}
+      >
+        {latencyLabel}
+        {hasLatencyNumber && <span className={s0.proxyRowLatencyUnit}>ms</span>}
+      </span>
     </div>
   );
 });

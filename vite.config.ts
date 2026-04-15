@@ -1,9 +1,45 @@
 import react from '@vitejs/plugin-react';
+import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 import pkg from './package.json';
+
+const USER_CONFIG_PATH = path.join(os.homedir(), '.config/yacd/config.jsonc');
+
+// Serves ~/.config/yacd/config.jsonc as /config.jsonc in dev, and copies it
+// into the build output if present. Falls back silently when absent.
+function yacdUserConfigPlugin(): Plugin {
+  return {
+    name: 'yacd-user-config',
+    configureServer(server) {
+      server.middlewares.use('/config.jsonc', (_req, res, next) => {
+        try {
+          if (fs.existsSync(USER_CONFIG_PATH)) {
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(fs.readFileSync(USER_CONFIG_PATH));
+            return;
+          }
+        } catch {
+          // ignore
+        }
+        next();
+      });
+    },
+    closeBundle() {
+      try {
+        if (fs.existsSync(USER_CONFIG_PATH)) {
+          fs.copyFileSync(USER_CONFIG_PATH, path.resolve(__dirname, 'public/config.jsonc'));
+        }
+      } catch {
+        // ignore
+      }
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -27,6 +63,7 @@ export default defineConfig(({ mode }) => ({
     outDir: 'public',
   },
   plugins: [
+    yacdUserConfigPlugin(),
     react(),
     VitePWA({
       srcDir: 'src',

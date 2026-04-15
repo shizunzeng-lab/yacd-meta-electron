@@ -1,0 +1,17 @@
+// Copy this file to `config.jsonc` in the panel web root
+// (next to index.html) OR symlink it from ~/.config/yacd/config.jsonc.
+//
+// The panel will read this file on startup and skip the login screen.
+// Alternatively, the embedding quickshell/webview can inject
+// `window.__YACD_CONFIG__ = { baseURL, secret }` which takes precedence.
+{
+  // Clash/mihomo external-controller URL
+  "baseURL": "http://127.0.0.1:9090",
+
+  // External-controller secret (leave empty string if not set)
+  "secret": "",
+
+  // Optional: override --panel-width CSS variable in logical pixels
+  // Default is 320; typical range 280 - 420.
+  "panelWidth": 320
+}

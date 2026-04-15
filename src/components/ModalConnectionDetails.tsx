@@ -31,16 +31,13 @@ export default function ModalConnectionDetails({ isOpen, onRequestClose, connect
   if (!connection) return null;
 
   const rows = [
-    { label: 'ID', value: connection.id },
     { label: 'Host', value: connection.host },
     { label: 'Sniff Host', value: connection.sniffHost },
     { label: 'Process', value: connection.process },
     { label: 'Destination', value: `${connection.destinationIP}:${connection.destinationPort}` },
-    { label: 'Remote Destination', value: connection.remoteDestination },
     { label: 'Rule', value: connection.rule },
     { label: 'Chains', value: connection.chains },
     { label: 'Type', value: connection.type },
-    { label: 'Network', value: connection.network },
     { label: 'Source', value: `${connection.sourceIP}:${connection.sourcePort}` },
     { label: 'Upload', value: prettyBytes(connection.upload) },
     { label: 'Download', value: prettyBytes(connection.download) },
@@ -62,10 +59,10 @@ export default function ModalConnectionDetails({ isOpen, onRequestClose, connect
       <div className={s.header}>{t('Connection Details')}</div>
       <div className={s.details}>
         {rows.map((row) => (
-          <React.Fragment key={row.label}>
-            <div className={s.label}>{row.label}:</div>
+          <div key={row.label}>
+            <div className={s.label}>{row.label}</div>
             <div className={s.value}>{row.value || '-'}</div>
-          </React.Fragment>
+          </div>
         ))}
       </div>
     </Modal>

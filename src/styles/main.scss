@@ -2,6 +2,7 @@
 @import '@fontsource/inter/latin-800.css';
 @import '@fontsource/roboto-mono/latin-400.css';
 @import 'modern-normalize/modern-normalize.css';
+@import 'catppuccin';
 
 @font-face {
   font-family: '_Twemoji Mozilla';
@@ -65,6 +66,8 @@
   --font-mono: 'Roboto Mono', Menlo, monospace;
   // prettier-ignore
   --font-normal: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji",  "Source Han Sans", "PingFang SC", "Microsoft YaHei" , "微软雅黑", Arial,"Twemoji Mozilla", "_Twemoji Mozilla","Segoe UI Emoji", "Segoe UI Symbol";
+
+  --panel-width: 320px;
 }
 
 body {
@@ -80,122 +83,60 @@ body {
 
     &-thumb {
       border-radius: 10px;
-      background: var(--color-focus-blue);
+      background: var(--ctp-surface2);
     }
   }
 
   ::-webkit-scrollbar:vertical {
-    width: 8px;
+    width: 4px;
   }
 
   ::-webkit-scrollbar:horizontal {
-    height: 8px;
+    height: 4px;
   }
 
   margin: 0;
   padding: 0;
 }
 
-@mixin dark {
-  --color-background: #111827;
-  --color-background2: rgba(17, 24, 39, 0.7);
-  --color-bg-chart: #1f2937;
-  --color-bg-card: #1f2937;
-  --color-focus-blue: #3b82f6;
-  --btn-bg: #3b82f6;
-  --color-proxy-border: #374151;
-  --card-hover-border-lightness: #60a5fa;
-  --color-text: #e5e7eb;
-  --color-text-secondary: #9ca3af;
-  --color-text-highlight: #f3f4f6;
-  --color-bg-sidebar: #1f2937;
-  --color-sb-active-row-bg: #374151;
-  --color-sb-active-row-font: #f3f4f6;
-  --color-input-bg: #374151;
-  --color-input-border: #4b5563;
-  --color-toggle-bg: #4b5563;
-  --color-toggle-selected: #1f2937;
-  --color-icon: #9ca3af;
-  --color-separator: #374151;
-  --color-btn-bg: #374151;
-  --color-btn-fg: #e5e7eb;
-  --color-bg-proxy: #1f2937;
-  --color-row-odd: #1f2937;
-  --bg-log-info-tag: #4b5563;
-  --bg-modal: #1f2937;
-  --bg-near-transparent: rgba(255, 255, 255, 0.05);
-  /* Background used for latency pill; theme-aware to preserve readability */
-  --bg-latency: rgba(31, 41, 55, 0.8);
-  --bg-tooltip: #1f2937;
-  --bc-tooltip: #374151;
-  --select-border-color: #374151;
-  --select-bg-hover: url(data:image/svg+xml,%0A%20%20%20%20%3Csvg%20width%3D%228%22%20height%3D%2224%22%20viewBox%3D%220%200%208%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M4%207L7%2011H1L4%207Z%22%20fill%3D%22%23ffffff%22%20%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M4%2017L1%2013L7%2013L4%2017Z%22%20fill%3D%22%23ffffff%22%20%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E%0A%20%20);
-  --bg-log-info-card: #1f2937;
-  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --border-radius: 12px;
-}
-
-@mixin light {
-  --color-background: #eef2f6;
-  --color-background2: rgba(238, 242, 246, 0.7);
-  --color-bg-chart: #f8fafc;
-  --color-bg-card: #f8fafc;
-  --color-focus-blue: #3b82f6;
-  --btn-bg: #3b82f6;
-  --color-proxy-border: #e2e8f0;
-  --card-hover-border-lightness: #60a5fa;
-  --color-text: #334155;
-  --color-text-secondary: #64748b;
-  --color-text-highlight: #0f172a;
-  --color-bg-sidebar: #f1f5f9;
-  --color-sb-active-row-bg: #e0e7ff;
-  --color-sb-active-row-font: #3730a3;
-  @media only screen and (min-width: 769px) {
-    --color-sb-active-row-font: #3730a3;
-  }
-  --color-input-bg: #f8fafc;
-  --color-input-border: #cbd5e1;
-  --color-toggle-bg: #e2e8f0;
-  --color-toggle-selected: #ffffff;
-  --color-icon: #64748b;
-  --color-separator: #e2e8f0;
-  --color-btn-bg: #f8fafc;
-  --color-btn-fg: #334155;
-  --color-bg-proxy: #f8fafc;
-  --color-row-odd: #f1f5f9;
-  --bg-log-info-tag: #e2e8f0;
-  --bg-modal: #f8fafc;
-  --bg-near-transparent: rgba(0, 0, 0, 0.05);
-  --bg-latency: rgba(255, 255, 255, 0.9);
-  --bg-tooltip: #f8fafc;
-  --bc-tooltip: #e2e8f0;
-  --select-border-color: #cbd5e1;
-  --select-bg-hover: url(data:image/svg+xml,%0A%20%20%20%20%3Csvg%20width%3D%228%22%20height%3D%2224%22%20viewBox%3D%220%200%208%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M4%207L7%2011H1L4%207Z%22%20fill%3D%22%23222222%22%20%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M4%2017L1%2013L7%2013L4%2017Z%22%20fill%3D%22%23222222%22%20%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E%0A%20%20);
-  --bg-log-info-card: #f1f5f9;
-  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  --border-radius: 12px;
-}
-
-:root[data-theme='auto'] {
-  @media (prefers-color-scheme: dark) {
-    @include dark;
-    color-scheme: dark;
-  }
-
-  @media (prefers-color-scheme: light) {
-    @include light;
-    color-scheme: light;
-  }
-}
-
-:root[data-theme='dark'] {
-  @include dark;
+:root {
   color-scheme: dark;
-}
 
-:root[data-theme='light'] {
-  @include light;
-  color-scheme: light;
+  --color-background: var(--ctp-base);
+  --color-background2: rgba(30, 30, 46, 0.72);
+  --color-bg-chart: var(--ctp-mantle);
+  --color-bg-card: var(--ctp-mantle);
+  --color-focus-blue: var(--ctp-blue);
+  --btn-bg: var(--ctp-blue);
+  --color-proxy-border: var(--ctp-surface0);
+  --card-hover-border-lightness: var(--ctp-lavender);
+  --color-text: var(--ctp-text);
+  --color-text-secondary: var(--ctp-subtext0);
+  --color-text-highlight: var(--ctp-lavender);
+  --color-bg-sidebar: var(--ctp-mantle);
+  --color-sb-active-row-bg: var(--ctp-surface0);
+  --color-sb-active-row-font: var(--ctp-lavender);
+  --color-input-bg: var(--ctp-surface0);
+  --color-input-border: var(--ctp-surface1);
+  --color-toggle-bg: var(--ctp-surface1);
+  --color-toggle-selected: var(--ctp-base);
+  --color-icon: var(--ctp-subtext0);
+  --color-separator: var(--ctp-surface0);
+  --color-btn-bg: var(--ctp-surface0);
+  --color-btn-fg: var(--ctp-text);
+  --color-bg-proxy: var(--ctp-mantle);
+  --color-row-odd: var(--ctp-mantle);
+  --bg-log-info-tag: var(--ctp-surface1);
+  --bg-modal: var(--ctp-mantle);
+  --bg-near-transparent: rgba(205, 214, 244, 0.05);
+  --bg-latency: rgba(24, 24, 37, 0.8);
+  --bg-tooltip: var(--ctp-mantle);
+  --bc-tooltip: var(--ctp-surface0);
+  --select-border-color: var(--ctp-surface0);
+  --select-bg-hover: url(data:image/svg+xml,%0A%20%20%20%20%3Csvg%20width%3D%228%22%20height%3D%2224%22%20viewBox%3D%220%200%208%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M4%207L7%2011H1L4%207Z%22%20fill%3D%22%23cdd6f4%22%20%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M4%2017L1%2013L7%2013L4%2017Z%22%20fill%3D%22%23cdd6f4%22%20%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E%0A%20%20);
+  --bg-log-info-card: var(--ctp-mantle);
+  --shadow-card: 0 4px 12px -2px rgba(0, 0, 0, 0.35), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --border-radius: 10px;
 }
 
 .flexCenter {
@@ -220,6 +161,11 @@ body {
   margin: -1px;
   border: 0;
   padding: 0;
+}
+
+/* Narrow panel overrides for 320px widget. */
+body {
+  font-size: 13px;
 }
 
 /**** @reach/tooltip/styles.css ****/

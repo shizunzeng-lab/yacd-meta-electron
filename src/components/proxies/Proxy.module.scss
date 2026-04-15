@@ -99,6 +99,67 @@
   }
 }
 
+.proxyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--color-text);
+  background: var(--ctp-surface0);
+  cursor: default;
+  transition: background 0.12s ease;
+  min-width: 0;
+  outline: none;
+
+  &.selectable {
+    cursor: pointer;
+    &:hover {
+      background: var(--ctp-surface1);
+    }
+  }
+
+  &.now {
+    background: var(--ctp-surface1);
+    box-shadow: inset 2px 0 0 var(--ctp-lavender);
+  }
+
+  &.dead {
+    opacity: 0.55;
+  }
+}
+
+.proxyRowName {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proxyRowLatency {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ctp-subtext0);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+
+  &:hover {
+    background: var(--ctp-surface2);
+  }
+}
+
+.proxyRowLatencyUnit {
+  margin-left: 2px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
 .proxySmall {
   position: relative;
   width: 15px;

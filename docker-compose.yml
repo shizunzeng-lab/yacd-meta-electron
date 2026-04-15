@@ -1,0 +1,9 @@
+services:
+  yacd:
+    image: nginx:alpine
+    network_mode: host
+    restart: always
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${HOME}/.config/yacd/config.jsonc:/usr/share/nginx/html/config.jsonc:ro

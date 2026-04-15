@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useSortBy, useTable } from 'react-table';
 import { FixedSizeList as List } from 'react-window';
 
+import { openConnectionDetail, isInQuickShell } from '~/misc/qml-bridge';
 import { FormattedConn } from '~/store/connections';
 
 import * as connAPI from '../api/connections';
@@ -78,6 +79,26 @@ function Table({ data, columns, hiddenColumns, apiConfig, height }) {
   const [operationId, setOperationId] = useState('');
   const [showModalDisconnect, setShowModalDisconnect] = useState(false);
   const [selectedConn, setSelectedConn] = useState<FormattedConn | null>(null);
+
+  const showConnDetail = useCallback((conn: FormattedConn) => {
+    if (isInQuickShell()) {
+      openConnectionDetail({
+        host: conn.host,
+        sniffHost: conn.sniffHost || '',
+        process: conn.process || '',
+        destination: `${conn.destinationIP}:${conn.destinationPort}`,
+        rule: conn.rule,
+        chains: conn.chains,
+        type: conn.type,
+        source: `${conn.sourceIP}:${conn.sourcePort}`,
+        upload: prettyBytes(conn.upload),
+        download: prettyBytes(conn.download),
+        startTime: formatDistance(conn.start, 0, { locale: i18n.language === 'zh-CN' ? zhCN : i18n.language === 'zh-TW' ? zhTW : enUS }),
+      });
+    } else {
+      setSelectedConn(conn);
+    }
+  }, [i18n.language]);
 
   const [isMobile, setIsMobile] = useState(false);
 
@@ -202,7 +223,7 @@ function Table({ data, columns, hiddenColumns, apiConfig, height }) {
             key={conn.id}
             conn={conn}
             onDisconnect={handlerDisconnect}
-            onClick={() => setSelectedConn(conn)}
+            onClick={() => showConnDetail(conn)}
           />
         </div>
       );
@@ -224,13 +245,13 @@ function Table({ data, columns, hiddenColumns, apiConfig, height }) {
             },
           })}
           className={s.tr}
-          onClick={() => setSelectedConn((row as any).original)}
+          onClick={() => showConnDetail((row as any).original)}
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              setSelectedConn((row as any).original);
+              showConnDetail((row as any).original);
             }
           }}
         >

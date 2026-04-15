@@ -146,23 +146,22 @@
 .mobileSortToolbar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0;
-  margin-bottom: 12px;
+  gap: 8px;
+  padding: 0 4px;
+  margin-bottom: 8px;
 }
 
 .sortSelectWrapper {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex: 1;
-  background: var(--color-bg-card);
-  padding: 8px 12px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  color: var(--color-focus-blue);
+  background: var(--ctp-surface0);
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ctp-lavender);
   position: relative;
-  border: 1px solid var(--color-bg-card-border, rgba(0, 0, 0, 0.05));
+  border: 1px solid var(--ctp-surface1);
 
   select {
     position: absolute;
@@ -173,16 +172,22 @@
     opacity: 0;
     cursor: pointer;
     z-index: 2;
+    color-scheme: dark;
+
+    option {
+      background: #313244;
+      color: #cdd6f4;
+    }
   }
 
   .selectedValue {
     flex: 1;
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.95rem;
+    gap: 6px;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--color-text);
+    color: var(--ctp-text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -191,27 +196,26 @@
 
 .selectArrow {
   opacity: 0.5;
-  color: var(--color-text-secondary);
+  color: var(--ctp-subtext0);
   flex-shrink: 0;
 }
 
 .sortDirBtn {
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-bg-card-border, rgba(0, 0, 0, 0.05));
-  color: var(--color-focus-blue);
+  background: var(--ctp-surface0);
+  border: 1px solid var(--ctp-surface1);
+  color: var(--ctp-lavender);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
 
   &:active {
     transform: scale(0.95);
-    background: var(--color-bg-secondary);
+    background: var(--ctp-surface1);
   }
 }
 

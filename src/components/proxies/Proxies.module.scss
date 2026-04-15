@@ -40,18 +40,18 @@
 }
 
 .group {
-  padding: 10px 0;
+  padding: 4px 0;
   @media (--breakpoint-not-small) {
-    padding: 10px 0;
+    padding: 4px 0;
   }
 }
 
 .groupsContainer {
-  margin: 0 45px 20px;
-  padding: 2px 0 10px;
+  margin: 0 8px;
+  padding: 2px 0 4px;
 
   @media (max-width: 768px) {
-    margin: 10px 15px 15px;
+    margin: 0 8px;
   }
 
   &.doubleColumn {

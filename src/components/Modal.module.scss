@@ -4,7 +4,7 @@
   right: 0;
   left: 0;
   bottom: 0;
-  background: #444;
+  background: rgba(17, 17, 27, 0.6);
   z-index: 1024;
   display: flex;
   align-items: center;
@@ -13,9 +13,10 @@
 
 .content {
   outline: none;
-  color: var(--color-text);
-  background: var(--bg-modal);
+  color: var(--ctp-text);
+  background: var(--ctp-mantle);
   padding: 20px;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-card);
+  border-radius: 10px;
+  border: 1px solid var(--ctp-surface0);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
