@@ -5,6 +5,7 @@
   "author": "MetaCubeX (https://github.com/MetaCubeX)",
   "license": "MIT",
   "private": true,
+  "main": "electron/main.js",
   "keywords": [
     "react",
     "clash"
@@ -13,7 +14,10 @@
     "dev": "vite",
     "start": "vite",
     "build": "vite build",
-    "serve": "vite preview"
+    "serve": "vite preview",
+    "electron:dev": "concurrently \"vite\" \"node scripts/wait-for-vite.js && electron .\"",
+    "electron:build": "vite build && electron-builder --win",
+    "electron:preview": "electron ."
   },
   "dependencies": {
     "@hello-pangea/dnd": "^18.0.1",
@@ -55,9 +59,13 @@
     "autoprefixer": "10.4.13",
     "baseline-browser-mapping": "^2.10.7",
     "chart.js": "4.2.0",
+    "concurrently": "^9.0.0",
     "core-js": "3.27.2",
     "cssnano": "5.1.14",
     "date-fns": "2.29.3",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "esbuild": "0.16.17",
     "eslint": "8.57.1",
     "eslint-config-airbnb-base": "15.0.0",
     "eslint-config-prettier": "8.6.0",
@@ -97,5 +105,34 @@
     "workbox-precaching": "6.5.4",
     "workbox-routing": "6.5.4",
     "workbox-strategies": "6.5.4"
+  },
+  "build": {
+    "appId": "one.metacubex.yacd",
+    "productName": "Yacd Panel",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "public/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/yacd.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false
+    },
+    "extraResources": [
+      {
+        "from": "assets/yacd.ico",
+        "to": "yacd.ico"
+      },
+      {
+        "from": "assets/config.jsonc.example",
+        "to": "config.jsonc.example"
+      }
+    ]
   }
 }

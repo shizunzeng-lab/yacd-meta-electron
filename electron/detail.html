@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>连接详情</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    body::-webkit-scrollbar { width: 6px; }
+    body::-webkit-scrollbar-track { background: transparent; }
+    body::-webkit-scrollbar-thumb { background: #585b70; border-radius: 3px; }
+    .title { font-size: 15px; font-weight: bold; margin-bottom: 8px; }
+    .separator { height: 1px; background: #313244; margin-bottom: 8px; }
+    .row { margin-bottom: 8px; }
+    .label {
+      color: #a6adc8;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+    .value {
+      background: #313244;
+      border-radius: 4px;
+      padding: 4px;
+      font-family: 'Roboto Mono', 'Consolas', monospace;
+      font-size: 11px;
+      word-break: break-all;
+      color: #cdd6f4;
+    }
+    .close-btn {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #313244;
+      border: none;
+      color: #a6adc8;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .close-btn:hover { background: #f38ba8; color: #1e1e2e; }
+  </style>
+</head>
+<body>
+  <button class="close-btn" onclick="window.close()" title="关闭">&#10005;</button>
+  <div class="title">连接详情</div>
+  <div class="separator"></div>
+  <div id="rows"></div>
+
+  <script>
+    const FIELDS = [
+      { label: 'Host', key: 'host' },
+      { label: 'Sniff Host', key: 'sniffHost' },
+      { label: 'Process', key: 'process' },
+      { label: 'Destination', key: 'destination' },
+      { label: 'Rule', key: 'rule' },
+      { label: 'Chains', key: 'chains' },
+      { label: 'Type', key: 'type' },
+      { label: 'Source', key: 'source' },
+      { label: 'Upload', key: 'upload' },
+      { label: 'Download', key: 'download' },
+      { label: 'Start Time', key: 'startTime' },
+    ];
+
+    window.electronDetailAPI.onDetailData((data) => {
+      const container = document.getElementById('rows');
+      container.innerHTML = '';
+      FIELDS.forEach(({ label, key }) => {
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.innerHTML =
+          '<div class="label">' + label + '</div>' +
+          '<div class="value">' + (data[key] || '\u2013') + '</div>';
+        container.appendChild(row);
+      });
+    });
+  </script>
+</body>
+</html>

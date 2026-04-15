@@ -169,7 +169,7 @@ async function closeGroupConns(
     /* throw new Error(); */
   }
   const json = await res.json();
-  const connections = json.connections;
+  const connections = json.connections || [];
   const idsToClose = [];
   for (const conn of connections) {
     if (

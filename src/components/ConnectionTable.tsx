@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useSortBy, useTable } from 'react-table';
 import { FixedSizeList as List } from 'react-window';
 
-import { openConnectionDetail, isInQuickShell } from '~/misc/qml-bridge';
+import { openConnectionDetail, isInNativeShell } from '~/misc/qml-bridge';
 import { FormattedConn } from '~/store/connections';
 
 import * as connAPI from '../api/connections';
@@ -81,7 +81,7 @@ function Table({ data, columns, hiddenColumns, apiConfig, height }) {
   const [selectedConn, setSelectedConn] = useState<FormattedConn | null>(null);
 
   const showConnDetail = useCallback((conn: FormattedConn) => {
-    if (isInQuickShell()) {
+    if (isInNativeShell()) {
       openConnectionDetail({
         host: conn.host,
         sniffHost: conn.sniffHost || '',

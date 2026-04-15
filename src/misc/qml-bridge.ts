@@ -1,6 +1,6 @@
-// Bridge to QuickShell QML via QtWebChannel.
-// When running inside a QuickShell WebEngineView with a WebChannel,
-// `qt.webChannelTransport` is available and we can call QML functions.
+// Bridge to native shell (QuickShell QML or Electron).
+// Detects the environment and routes calls to the appropriate IPC mechanism.
+// Falls back gracefully when running in a plain browser.
 
 type Bridge = {
   openConnectionDetail: (json: string) => void;
@@ -42,9 +42,27 @@ export function isInQuickShell(): boolean {
   return typeof (window as any).qt !== 'undefined';
 }
 
+export function isInElectron(): boolean {
+  return typeof (window as any).electronAPI !== 'undefined';
+}
+
+export function isInNativeShell(): boolean {
+  return isInQuickShell() || isInElectron();
+}
+
 export async function openConnectionDetail(data: Record<string, string>): Promise<boolean> {
-  const b = bridge ?? (await init());
-  if (!b) return false;
-  b.openConnectionDetail(JSON.stringify(data));
-  return true;
+  // QuickShell path
+  if (isInQuickShell()) {
+    const b = bridge ?? (await init());
+    if (b) {
+      b.openConnectionDetail(JSON.stringify(data));
+      return true;
+    }
+  }
+  // Electron path
+  if (isInElectron()) {
+    await (window as any).electronAPI.openConnectionDetail(data);
+    return true;
+  }
+  return false;
 }

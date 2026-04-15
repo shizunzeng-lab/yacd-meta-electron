@@ -7,7 +7,9 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 import pkg from './package.json';
 
-const USER_CONFIG_PATH = path.join(os.homedir(), '.config/yacd/config.jsonc');
+const USER_CONFIG_PATH = process.platform === 'win32'
+  ? path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData/Roaming'), 'yacd', 'config.jsonc')
+  : path.join(os.homedir(), '.config/yacd/config.jsonc');
 
 // Serves ~/.config/yacd/config.jsonc as /config.jsonc in dev, and copies it
 // into the build output if present. Falls back silently when absent.
@@ -41,6 +43,17 @@ function yacdUserConfigPlugin(): Plugin {
   };
 }
 
+// Strip `crossorigin` from built HTML so file:// works in Electron
+function stripCrossoriginPlugin(): Plugin {
+  return {
+    name: 'strip-crossorigin',
+    enforce: 'post',
+    transformIndexHtml(html) {
+      return html.replace(/ crossorigin/g, '');
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   define: {
@@ -56,6 +69,8 @@ export default defineConfig(({ mode }) => ({
   },
   publicDir: 'assets',
   build: {
+    // Disable crossorigin attribute on scripts so file:// works in Electron
+    modulePreload: { polyfill: false },
     // sourcemap: true,
     // the default value is 'dist'
     // which make more sense
@@ -64,6 +79,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     yacdUserConfigPlugin(),
+    stripCrossoriginPlugin(),
     react(),
     VitePWA({
       srcDir: 'src',
